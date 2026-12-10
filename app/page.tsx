@@ -1,6 +1,7 @@
 import HeroLogo from "@/components/HeroLogo";
 import Star from "@/components/Star";
 import Archive from "@/components/Archive";
+import Scramble from "@/components/Scramble";
 import { site, status, archive, rooms } from "@/lib/site";
 
 function jsonLd() {
@@ -116,20 +117,36 @@ export default function Home() {
       </main>
 
       <footer id="follow" className="foot">
-        <div className="hero-orbit foot-orbit" aria-hidden>
-          <span />
+        <div className="teaser">
+          <div className="teaser-head">
+            <p className="label">
+              <span>03</span> Next affair
+            </p>
+            <p className="teaser-live">Loading</p>
+          </div>
+          <Scramble />
+          <dl className="teaser-spec">
+            <div>
+              <dt>Venue</dt>
+              <dd>Classified</dd>
+            </div>
+            <div>
+              <dt>Lineup</dt>
+              <dd>All new</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Being planned</dd>
+            </div>
+          </dl>
+          <div className="teaser-cta">
+            <p>{status.closer} It drops on Instagram first.</p>
+            <a href={site.instagram} target="_blank" rel="noopener" className="btn">
+              Follow {site.handle}
+            </a>
+          </div>
         </div>
-        <p className="label">
-          <span>03</span> Stay close
-        </p>
-        <p className="foot-closer">{status.closer}</p>
-        <p className="foot-sub">It drops on Instagram first.</p>
-        <a href={site.instagram} target="_blank" rel="noopener" className="foot-handle">
-          {site.handle}
-        </a>
-        <a href={site.instagram} target="_blank" rel="noopener" className="btn foot-btn">
-          Be the first to know
-        </a>
+
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/img/logo-white.png" alt="AFFAIRS" width={871} height={311} className="foot-mark" loading="lazy" />
         <div className="foot-row">
