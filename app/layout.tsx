@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variab
 export const metadata: Metadata = {
   metadataBase: new URL("https://affairs.mt"),
   title: "AFFAIRS | Good people, better nights",
-  description: "AFFAIRS is back this winter. House, tech and grooves in Malta. Tickets available now.",
+  description: "AFFAIRS: good people, better nights. House, tech and grooves in Malta, never the same room twice. Follow for the next drop.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
