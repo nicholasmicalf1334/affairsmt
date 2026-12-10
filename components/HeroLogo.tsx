@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 
-// Glossy logo that leans toward the cursor.
+// The logo leans gently toward the cursor.
 export default function HeroLogo() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -11,14 +11,14 @@ export default function HeroLogo() {
     if (!el || e.pointerType !== "mouse") return;
     const x = e.clientX / window.innerWidth - 0.5;
     const y = e.clientY / window.innerHeight - 0.5;
-    el.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`;
+    el.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 8}deg)`;
   }
 
   return (
     <div className="hero-logo-stage" onPointerMove={onMove} onPointerLeave={() => ref.current && (ref.current.style.transform = "")}>
       <div ref={ref} className="hero-logo-tilt">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/img/wordmark-lg.png" alt="affairs.mt" width={1600} height={733} className="hero-logo" fetchPriority="high" />
+        <img src="/img/logo-white.png" alt="AFFAIRS" width={871} height={311} className="hero-logo" fetchPriority="high" />
       </div>
     </div>
   );

@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Star from "./Star";
 
 type Dj = { name: string; img: string };
 
-// Names run like the poster; hovering one floats its announcement under the cursor.
+// Names run like a poster; hovering one floats its announcement under the cursor.
 export default function Lineup({ djs }: { djs: Dj[] }) {
   const [active, setActive] = useState<Dj | null>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -16,9 +17,12 @@ export default function Lineup({ djs }: { djs: Dj[] }) {
   return (
     <>
       <p className="lineup-names" onPointerMove={onMove} onPointerLeave={() => setActive(null)}>
-        {djs.map((dj) => (
-          <span key={dj.name} className="lineup-name" onPointerEnter={() => setActive(dj)}>
-            {dj.name}
+        {djs.map((dj, i) => (
+          <span key={dj.name} className="lineup-item">
+            {i > 0 && <Star className="lineup-star" />}
+            <span className="lineup-name" onPointerEnter={() => setActive(dj)}>
+              {dj.name}
+            </span>
           </span>
         ))}
       </p>

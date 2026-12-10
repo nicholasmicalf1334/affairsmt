@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 type Dj = { name: string; img: string };
 
-// Polaroid that flips through the lineup announcements.
+// Feed tile that flips through the lineup announcements.
 export default function DjCarousel({ djs, href }: { djs: Dj[]; href: string }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -17,7 +17,7 @@ export default function DjCarousel({ djs, href }: { djs: Dj[]; href: string }) {
 
   return (
     <div
-      className="polaroid dj-carousel"
+      className="tile dj-carousel"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
     >

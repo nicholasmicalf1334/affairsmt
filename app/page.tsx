@@ -1,18 +1,17 @@
 import HeroLogo from "@/components/HeroLogo";
+import Star from "@/components/Star";
 import DjCarousel from "@/components/DjCarousel";
 import Events from "@/components/Events";
 import Lineup from "@/components/Lineup";
 import { getPosts } from "@/lib/instagram";
 import { site, nextAffair as n, events } from "@/lib/site";
 
-const tilts = [-3, 2.2, -1.4, 3, -2.4, 1.6];
-
 function eventJsonLd() {
   const org = { "@type": "Organization", name: "affairs.mt", url: "https://affairs.mt", sameAs: [site.instagram] };
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { ...org, "@id": "https://affairs.mt/#org", logo: "https://affairs.mt/img/wordmark-lg.png" },
+      { ...org, "@id": "https://affairs.mt/#org", logo: "https://affairs.mt/img/logo-black.png" },
       {
         "@type": "Event",
         name: `affairs.mt at ${n.venue}`,
@@ -48,6 +47,7 @@ export default function Home() {
   const posts = getPosts(5);
   // DJ carousel sits in the second slot, after the first post.
   const feed = [posts[0], "djs" as const, ...posts.slice(1)].filter(Boolean);
+  const marquee = ["Good people", "Better nights", ...n.sound];
 
   return (
     <>
@@ -56,13 +56,13 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd()).replace(/</g, "\\u003c") }}
       />
       <header className="bar">
-        <a href="#top" className="bar-logo" aria-label="affairs.mt home">
+        <a href="#top" className="bar-logo" aria-label="AFFAIRS home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/wordmark.png" alt="" width={900} height={412} />
+          <img src="/img/logo-white.png" alt="" width={871} height={311} />
         </a>
         <nav className="bar-nav">
-          <a href="#events">Events</a>
           <a href="#lineup">Lineup</a>
+          <a href="#events">Events</a>
           <a href="#feed">Instagram</a>
           <a href={n.ticketUrl} className="bar-ticket" target="_blank" rel="noopener">
             Tickets <span>{n.price}</span>
@@ -72,54 +72,63 @@ export default function Home() {
 
       <main id="top">
         <section className="hero">
-          <p className="hero-date">
-            {n.weekday} {n.day} {n.monthName} {n.year}
+          <div className="hero-orbit" aria-hidden>
+            <span />
+            <span />
+          </div>
+          <p className="hero-kicker">
+            <span>{n.weekday}</span>
+            <span>
+              {n.day}.{n.month}.{n.year.slice(2)}
+            </span>
           </p>
-          <h1 className="sr-only">affairs.mt</h1>
+          <h1 className="sr-only">AFFAIRS</h1>
           <HeroLogo />
           <p className="hero-where">
-            {n.venue}, {n.area} <i aria-hidden /> {n.doors} - {n.close}
+            {n.venue} <Star /> {n.area} <Star /> {n.doors}&ndash;{n.close}
           </p>
-          <p className="hero-sound">{n.sound.join(" - ")}</p>
-
-          <div className="table">
-            <a href={n.ticketUrl} target="_blank" rel="noopener" className="stub">
-              <span className="stub-main">
-                <span className="stub-top">Admit one</span>
-                <span className="stub-title">Affairs - {n.ticketName}</span>
-                <span className="stub-meta">
-                  {n.day}.{n.month}.{n.year.slice(2)} / {n.venue}
-                </span>
-                <span className="stub-note">{n.ageNote}</span>
-              </span>
-              <span className="stub-tear">
-                <span className="stub-price">{n.price}</span>
-                <span className="stub-cta">Buy now</span>
-              </span>
+          <div className="hero-cta">
+            <a href={n.ticketUrl} target="_blank" rel="noopener" className="btn">
+              Get tickets <span>{n.price}</span>
             </a>
-
-            <div className="napkin" aria-label="Good people, better nights">
-              <span>Good</span>
-              <span>people</span>
-              <span>better</span>
-              <span>nights</span>
-              <svg viewBox="0 0 24 22" aria-hidden>
-                <path d="M12 20s-8.5-5.2-8.5-11.3C3.5 5.3 6 3.5 8.5 3.5c1.6 0 2.8.8 3.5 2 .7-1.2 1.9-2 3.5-2 2.5 0 5 1.8 5 5.2C20.5 14.8 12 20 12 20z" />
-              </svg>
-            </div>
+            <a href="#lineup" className="btn btn-ghost">
+              See the lineup
+            </a>
           </div>
+          <p className="hero-note">
+            {n.ticketName} &middot; {n.ageNote}
+          </p>
         </section>
 
+        <div className="marquee" aria-hidden>
+          <div className="marquee-track">
+            {[0, 1].map((k) => (
+              <span key={k}>
+                {marquee.map((w) => (
+                  <span key={w}>
+                    {w} <Star />
+                  </span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+
         <section id="lineup" className="lineup">
-          <p className="lineup-label">DJ Lineup</p>
+          <p className="label">
+            <span>01</span> Lineup &mdash; {n.day}.{n.month}
+          </p>
           <Lineup djs={n.lineup} />
         </section>
 
         <section className="story">
+          <p className="label">
+            <span>02</span> The season
+          </p>
           <p className="story-lead">{n.blurb[0]}</p>
           <div className="story-side">
             <p>{n.blurb[1]}</p>
-            <p className="story-hand">{n.blurb[2]}</p>
+            <p className="story-em">{n.blurb[2]}</p>
             <a href={n.ticketUrl} target="_blank" rel="noopener" className="btn">
               Tickets available now
             </a>
@@ -131,22 +140,22 @@ export default function Home() {
 
         <section id="feed" className="feed">
           <div className="feed-head">
+            <p className="label">
+              <span>04</span> Instagram
+            </p>
             <a href={site.instagram} target="_blank" rel="noopener" className="feed-handle">
               {site.handle}
             </a>
-            <a href={site.instagram} target="_blank" rel="noopener" className="feed-follow">
-              Follow on Instagram
-            </a>
           </div>
           <ul className="feed-grid">
-            {feed.map((p, i) => (
-              <li key={p === "djs" ? "djs" : p.id} style={{ "--tilt": `${tilts[i % tilts.length]}deg` } as React.CSSProperties}>
+            {feed.map((p) => (
+              <li key={p === "djs" ? "djs" : p.id}>
                 {p === "djs" ? (
                   <DjCarousel djs={n.lineup} href={site.instagram} />
                 ) : (
-                  <a href={p.href} target="_blank" rel="noopener" className="polaroid">
+                  <a href={p.href} target="_blank" rel="noopener" className="tile">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.image} alt={p.caption || "affairs.mt on Instagram"} loading="lazy" width={720} height={900} />
+                    <img src={p.image} alt={p.caption || "AFFAIRS on Instagram"} loading="lazy" width={720} height={900} />
                     <span>{p.caption}</span>
                   </a>
                 )}
@@ -157,16 +166,14 @@ export default function Home() {
       </main>
 
       <footer className="foot">
-        <div className="foot-top">
-          <p className="foot-closer">{n.closer}</p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/wordmark.png" alt="affairs.mt" width={900} height={412} className="foot-mark" loading="lazy" />
-        </div>
+        <p className="foot-closer">{n.closer}</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/img/logo-white.png" alt="AFFAIRS" width={871} height={311} className="foot-mark" loading="lazy" />
         <div className="foot-row">
           <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
           <a href={n.ticketUrl} target="_blank" rel="noopener">Tickets</a>
           <span>{n.ageNote}</span>
-          <span>&copy; {site.year} affairs.mt</span>
+          <span>&copy; {site.year} AFFAIRS</span>
         </div>
       </footer>
     </>

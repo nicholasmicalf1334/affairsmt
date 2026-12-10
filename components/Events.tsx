@@ -11,7 +11,12 @@ export default function Events({ upcoming, past, instagram, ageNote }: Props) {
   return (
     <section id="events" className="events">
       <div className="events-head">
-        <h2 className="events-title">Events</h2>
+        <div>
+          <p className="label">
+            <span>03</span> Dates
+          </p>
+          <h2 className="events-title">Events</h2>
+        </div>
         <div className="tabs" role="tablist" aria-label="Events">
           {(["upcoming", "past"] as const).map((t) => (
             <button
@@ -49,7 +54,7 @@ export default function Events({ upcoming, past, instagram, ageNote }: Props) {
                 <p className="ev-lineup">
                   {e.lineup.map((name, i) => (
                     <span key={name}>
-                      {i > 0 && <b aria-hidden>&bull;</b>}
+                      {i > 0 && <b aria-hidden>/</b>}
                       {name}
                     </span>
                   ))}
@@ -78,7 +83,7 @@ export default function Events({ upcoming, past, instagram, ageNote }: Props) {
                   <img src={e.poster} alt={`affairs.mt ${e.date} poster`} width={720} height={900} loading="lazy" />
                 ) : (
                   <span className="past-type">
-                    <em>affairs.mt</em>
+                    <em>AFFAIRS</em>
                     <span>{e.lineup.join(" ")}</span>
                   </span>
                 )}
