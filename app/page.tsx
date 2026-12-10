@@ -1,7 +1,6 @@
 import HeroLogo from "@/components/HeroLogo";
 import Star from "@/components/Star";
 import Archive from "@/components/Archive";
-import { getPosts } from "@/lib/instagram";
 import { site, status, archive, rooms } from "@/lib/site";
 
 function jsonLd() {
@@ -17,7 +16,6 @@ function jsonLd() {
 }
 
 export default function Home() {
-  const posts = getPosts(5);
   const marquee = ["Good people", "Better nights", status.tagline, ...status.sound];
   const stats = [
     { n: archive.length, l: "Nights" },
@@ -40,7 +38,7 @@ export default function Home() {
         <nav className="bar-nav">
           <a href="#about">About</a>
           <a href="#archive">Archive</a>
-          <a href="#feed">Instagram</a>
+          <a href="#follow">Instagram</a>
           <a href={site.instagram} className="bar-ticket" target="_blank" rel="noopener">
             Follow <span>{site.handle}</span>
           </a>
@@ -115,32 +113,20 @@ export default function Home() {
         </section>
 
         <Archive nights={archive} instagram={site.instagram} />
-
-        <section id="feed" className="feed">
-          <div className="feed-head">
-            <p className="label">
-              <span>03</span> Instagram
-            </p>
-            <a href={site.instagram} target="_blank" rel="noopener" className="feed-handle">
-              {site.handle}
-            </a>
-          </div>
-          <ul className="feed-grid">
-            {posts.map((p) => (
-              <li key={p.id}>
-                <a href={p.href} target="_blank" rel="noopener" className="tile">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt={p.caption || "AFFAIRS on Instagram"} loading="lazy" width={720} height={900} />
-                  <span>{p.caption}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
       </main>
 
-      <footer className="foot">
+      <footer id="follow" className="foot">
+        <div className="hero-orbit foot-orbit" aria-hidden>
+          <span />
+        </div>
+        <p className="label">
+          <span>03</span> Stay close
+        </p>
         <p className="foot-closer">{status.closer}</p>
+        <p className="foot-sub">It drops on Instagram first.</p>
+        <a href={site.instagram} target="_blank" rel="noopener" className="foot-handle">
+          {site.handle}
+        </a>
         <a href={site.instagram} target="_blank" rel="noopener" className="btn foot-btn">
           Be the first to know
         </a>
